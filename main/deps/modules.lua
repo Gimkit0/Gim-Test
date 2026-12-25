@@ -10243,6 +10243,7 @@ function modules.UniversalCommands()
 		loadDetection("ACS Gun System", function()
 			if self.Services.ReplicatedStorage:FindFirstChild("ACS_Engine")
 				or self.Services.ReplicatedStorage:FindFirstChild("ACS_BT")
+				or self.Services.ReplicatedStorage:FindFirstChild("ACS_MICTLAN")
 			then
 				return true
 			end
@@ -10250,6 +10251,7 @@ function modules.UniversalCommands()
 		end, function()
 			local engineFolder = self.Services.ReplicatedStorage:FindFirstChild("ACS_Engine")
 				or self.Services.ReplicatedStorage:FindFirstChild("ACS_BT")
+				or self.Services.ReplicatedStorage:FindFirstChild("ACS_MICTLAN")
 			local events = engineFolder:FindFirstChild("Eventos") or engineFolder:FindFirstChild("Events")
 
 			local pvpEnabled = {}
@@ -10275,6 +10277,11 @@ function modules.UniversalCommands()
 				elseif engineFolder:FindFirstChild("ServerConfigs")
 					and engineFolder:FindFirstChild("Eventos")
 					and not engineFolder:FindFirstChild("Shatter")
+				then
+					return "1.7.5"
+				elseif engineFolder:FindFirstChild("Events")
+					and engineFolder:FindFirstChild("Modules")
+					and engineFolder:FindFirstChild("HITFX")
 				then
 					return "1.7.5"
 				elseif engineFolder:FindFirstChild("ServerConfigs")
